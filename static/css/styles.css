@@ -1,0 +1,35 @@
+body {
+    background:
+        radial-gradient(circle at top left, rgba(230, 244, 255, 0.8), transparent 30%),
+        linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
+    min-height: 100vh;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #14213d 0%, #274c77 100%);
+    color: white;
+}
+
+.card-stat {
+    background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+}
+
+.status-badge {
+    background: #d9e2f2;
+    color: #183153;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 1rem;
+}

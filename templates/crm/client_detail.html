@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ client.full_name }} | CRM Basico{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">{{ client.full_name }}</h1>
+        <p class="text-secondary mb-0">{{ client.company|default:"Sin empresa" }} · {{ client.position|default:"Sin cargo" }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="{% url 'crm:client-update' client.pk %}">Editar cliente</a>
+        <a class="btn btn-dark" href="{% url 'crm:interaction-create' %}?client={{ client.pk }}">Nueva interaccion</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Ficha del cliente</h2>
+                <p><strong>Email:</strong> {{ client.email }}</p>
+                <p><strong>Telefono:</strong> {{ client.phone|default:"No indicado" }}</p>
+                <p><strong>Estado:</strong> {{ client.get_status_display }}</p>
+                <p><strong>Comerciales asignados:</strong></p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {% for rep in client.sales_representatives.all %}
+                        <span class="badge text-bg-light">{{ rep.get_full_name|default:rep.username }}</span>
+                    {% empty %}
+                        <span class="text-secondary">Sin asignar</span>
+                    {% endfor %}
+                </div>
+                <p class="mb-0"><strong>Notas:</strong> {{ client.notes|default:"Sin notas." }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Historial de interacciones</h2>
+                    <span class="badge text-bg-dark">{{ client.interactions.count }}</span>
+                </div>
+                {% for interaction in client.interactions.all %}
+                    <article class="border rounded-3 p-3 mb-3">
+                        <div class="d-flex justify-content-between gap-3">
+                            <div>
+                                <h3 class="h6 mb-1">{{ interaction.subject }}</h3>
+                                <p class="small text-secondary mb-2">{{ interaction.get_interaction_type_display }} · {{ interaction.interaction_date|date:"d/m/Y H:i" }}</p>
+                            </div>
+                            <div class="text-end">
+                                <a class="btn btn-outline-primary btn-sm" href="{% url 'crm:interaction-update' interaction.pk %}">Editar</a>
+                                <a class="btn btn-outline-danger btn-sm" href="{% url 'crm:interaction-delete' interaction.pk %}">Eliminar</a>
+                            </div>
+                        </div>
+                        <p class="mb-2">{{ interaction.notes }}</p>
+                        <p class="small mb-0 text-secondary">
+                            Responsable: {{ interaction.account_manager|default:"Sin asignar" }}
+                            {% if interaction.follow_up_date %}
+                                · Seguimiento: {{ interaction.follow_up_date|date:"d/m/Y" }}
+                            {% endif %}
+                        </p>
+                    </article>
+                {% empty %}
+                    <p class="text-secondary mb-0">Todavia no hay interacciones para este cliente.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

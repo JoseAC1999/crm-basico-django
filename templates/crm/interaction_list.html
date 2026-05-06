@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Interacciones | CRM Basico{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Interacciones</h1>
+        <p class="text-secondary mb-0">Registro completo de llamadas, emails, reuniones y seguimientos.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'crm:interaction-create' %}">Nueva interaccion</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% for interaction in interactions %}
+            <div class="border rounded-3 p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <h2 class="h5 mb-1">{{ interaction.subject }}</h2>
+                        <p class="text-secondary small mb-2">{{ interaction.client.full_name }} · {{ interaction.get_interaction_type_display }}</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-primary btn-sm" href="{% url 'crm:interaction-update' interaction.pk %}">Editar</a>
+                        <a class="btn btn-outline-danger btn-sm" href="{% url 'crm:interaction-delete' interaction.pk %}">Eliminar</a>
+                    </div>
+                </div>
+                <p class="mb-1">{{ interaction.notes|truncatechars:180 }}</p>
+                <p class="small text-secondary mb-0">{{ interaction.interaction_date|date:"d/m/Y H:i" }}</p>
+            </div>
+        {% empty %}
+            <p class="text-secondary mb-0">Todavia no hay interacciones registradas.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

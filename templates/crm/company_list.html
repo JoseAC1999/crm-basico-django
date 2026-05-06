@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Empresas | CRM Basico{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Empresas</h1>
+        <p class="text-secondary mb-0">Gestiona las cuentas empresariales relacionadas con tus clientes.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'crm:company-create' %}">Nueva empresa</a>
+</div>
+
+<div class="row g-3">
+    {% for company in companies %}
+        <div class="col-md-6 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h2 class="h5 mb-1">{{ company.name }}</h2>
+                            <p class="text-secondary small mb-0">{{ company.industry|default:"Sin sector" }}</p>
+                        </div>
+                        <span class="badge text-bg-light">{{ company.clients.count }} clientes</span>
+                    </div>
+                    {% if company.website %}
+                        <p class="mb-2"><a href="{{ company.website }}" target="_blank" rel="noreferrer">Visitar web</a></p>
+                    {% endif %}
+                    <p class="text-secondary">{{ company.notes|default:"Sin notas registradas."|truncatechars:120 }}</p>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-primary btn-sm" href="{% url 'crm:company-update' company.pk %}">Editar</a>
+                        <a class="btn btn-outline-danger btn-sm" href="{% url 'crm:company-delete' company.pk %}">Eliminar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-secondary">Todavia no has creado ninguna empresa.</p>
+    {% endfor %}
+</div>
+{% endblock %}

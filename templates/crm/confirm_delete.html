@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar | CRM Basico{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">Confirmar eliminacion</h1>
+                <p>Vas a eliminar <strong>{{ object }}</strong>. Esta accion no se puede deshacer.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-danger" type="submit">Eliminar</button>
+                        <a class="btn btn-outline-secondary" href="javascript:history.back()">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
